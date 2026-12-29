@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>운명 신년운세 체험판</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1c1b21;--ink:#ece8e2;--soft:#b9b2aa;--red:#a5141d;--brass:#c79a62;--line:#413c42}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+button,img,video,svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Gowun Batang","Nanum Myeongjo",serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+.wrap{position:relative;max-width:480px;margin:0 auto;height:100%;background:var(--bg);overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.un{--red:#1f479f;--brass:#8fb0ea}
+.un #tray{background:#0d1c42}.un #tray>p{color:#c3cfea}.un #mon{background:#0a1430}.un .coin.back{color:#9fb0d8}
+.un #scene{background:#081028}.un #scene.intro #shade{opacity:0}
+.un #coins{gap:16px 12px}
+#res:not([hidden]){animation:cf .9s ease-in-out both}
+.un #res{background:#0b1228}
+.deck{display:grid;grid-template-columns:repeat(11,1fr);row-gap:6px;padding-right:14px}
+.deck button{border:0;background:none;padding:0;min-height:0;height:68px;transition:transform .45s,opacity .45s}
+.deck svg{display:block;height:68px;width:46px}
+.deck button:hover{transform:translateY(-5px)}.deck .up{transform:translateY(-46px);opacity:0}
+.un #scene.asking #shade{background:linear-gradient(180deg,#08102800 62%,#081028e0 84%,#081028 100%)}
+.big{display:flex;gap:18px;align-items:center;margin-top:18px}.big svg{width:118px;flex:none}.big h2{font-size:27px;line-height:1.3}.big p{color:var(--soft)}
+</style><style>#gate{visibility:hidden!important}</style><meta property="og:title" content="운명 신년운세 체험판">
+<meta property="og:description" content="운과 명, 신과 나, 그리고 당신. 생일 네 글자로 보는 2027 신년운세.">
+<meta property="og:image" content="https://onverionbiz.github.io/onmyeong-media/gate.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1848">
+<meta property="og:site_name" content="운·명">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onverion.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="운명 신년운세 체험판">
+<meta name="twitter:description" content="운과 명, 신과 나, 그리고 당신. 생일 네 글자로 보는 2027 신년운세.">
+<meta name="twitter:image" content="https://onverionbiz.github.io/onmyeong-media/gate.jpg">
+<style>#res.tale #tray,#res.tale #pay,#res.tale #cat2{display:none}.sg{scroll-margin-top:18px}.sg+.sg{margin-top:34px}#nt>p+.sg{margin-top:22px}#nt .sg p.hd{margin-top:0}#nt mark{background:linear-gradient(var(--red),var(--red)) 0 0/0% 100% no-repeat;color:inherit;font-weight:700;padding:3px 5px;margin-left:-5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s .35s ease-out,color .5s .5s}#nt mark.on{background-size:100% 100%;color:#fff}#nx{position:relative;overflow:hidden;display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;width:100%;margin-top:38px;padding:16px 18px;text-align:left;background:var(--red);color:#fff;border:0;font:inherit;cursor:pointer}#nx small{flex:0 0 100%;font-size:14px;opacity:.85}#nx b{flex:1;font-size:1.12em;line-height:1.4}#nx i{font-style:normal;animation:nxd 1.3s ease-in-out infinite}#nx::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#ffffff3d 50%,#fff0 70%);transform:translateX(-100%);animation:nxs 2.6s ease-in-out infinite;pointer-events:none}#nxa{display:block;margin:6px auto 0;min-height:44px;padding:0 14px;background:none;border:0;color:var(--soft);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#nx[hidden],#nxa[hidden]{display:none}@keyframes nxd{50%{transform:translateY(5px)}}@keyframes nxs{60%,100%{transform:translateX(100%)}}@media(prefers-reduced-motion:reduce){#nx i,#nx::after{animation:none}#nt mark{transition:none}}</style><style>#nt p+p{margin-top:16px}#nt p.cp{font-weight:700}#nt p.hd{margin-top:34px;font-size:1.02em}#nt p.hd+p{margin-top:8px}#talk #nt p{animation:up .8s both!important;animation-delay:0s!important}</style></head><body>
+<div class="wrap" id="wrap">
+
+<style>
+#gate{position:absolute;inset:0}
+/* 누르면 겹침·암전 없이 바로 바뀐다 */
+#scene #my.on{animation:none}#my{object-position:46% 50%!important}#scene.intro #shade{opacity:0}
+#gate img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+#gate{z-index:5}#gate.go{visibility:hidden;pointer-events:none}
+#gate button{position:absolute;bottom:0;height:62%;border:0;background:none;padding:0}
+#bUn{left:0;width:40%}#bMy{right:0;width:60%}
+</style>
+<section id="gate">
+<img src="https://onverionbiz.github.io/onmyeong-media/gate.jpg" alt="왼쪽에 파란 옷의 운, 오른쪽에 붉은 한복을 입고 탈을 든 명. 운과 명, 신과 나, 그리고 당신.">
+<button id="bUn" aria-label="운에게 묻다"></button><button id="bMy" aria-label="명에게 묻다"></button>
+
+</section>
+
+<style>
+#scene{position:absolute;inset:0;background:#0d0c10}
+#scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 30%;opacity:0}
+#scene video.was{opacity:1;z-index:0}#scene video.on{opacity:1;z-index:1;animation:cf .6s ease-in-out both}
+.un #scene video,#unstill{object-position:50% 40%}/* 운: 영상은 투명도를 움직이지 않고, 위에 덮은 사진만 스며들고 걷힌다 */
+#unstill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:2;transition:opacity .7s ease-in-out;pointer-events:none}#unstill.show{opacity:1}
+#scene video.plain{opacity:1;z-index:1}
+#talk .hook{font-family:"Gowun Batang",serif;font-size:1.28em;line-height:1.5;font-weight:700;word-break:keep-all;margin-bottom:18px}
+@keyframes cf{from{opacity:0}to{opacity:1}}
+#shade,#say,#ask,#back,#mute,#skip,#open{z-index:3}
+#ask:not([hidden]){animation:up .6s ease-out both}#open:not([hidden]),#skip:not([hidden]){animation:cf .8s both}
+#stare.close{transform:scale(1.22);transform-origin:50% 38%;transition:transform 5s ease-out}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,#0d0c1000 60%,#0d0c10c4 82%,#0d0c10 100%)}
+#shade{transition:opacity .5s}#scene.toss #shade{opacity:.3}#scene.toss #say{bottom:36%}#scene.asking #shade{background:linear-gradient(180deg,#0d0c1000 64%,#0d0c1080 100%)}
+.two{display:flex;flex-wrap:wrap;gap:6px}#ask{text-shadow:0 1px 3px #000,0 0 10px #000}#ask .got,#ask .sub{color:#f1ece6}#ask .opt,#ask .next,#ask input,#ask textarea{background:#0000001f;text-shadow:inherit}#ask .opt,#ask .next{border:1px solid #ffffff8c}#ask .opt[aria-pressed=true],#ask .next{border-color:#fff;background:#ffffff26}#ask ::placeholder{color:#e9e3dc}#ask .opt,#ask .next{min-height:44px;font-size:15px;line-height:1.3;padding:6px 12px}.two .opt{flex:1 1 auto}
+#say{position:absolute;left:20px;right:20px;bottom:max(17%,140px);text-align:center;font-size:clamp(20px,5.8vw,25px);line-height:1.45;font-weight:700;text-shadow:0 2px 14px #000}
+#say span{display:inline-block;opacity:0;animation:up .5s forwards}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#ask{position:absolute;left:0;right:0;bottom:0;padding:0 18px 66px}
+#ask .got{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13px;line-height:1.5;color:var(--soft);margin-bottom:2px}
+#ask .sub{color:var(--soft);font-size:14px;line-height:1.5}
+#ask h1{font-size:20px;line-height:1.35;margin:0 0 8px}
+.row{display:flex;gap:10px;align-items:stretch}
+.opt{flex:1;border:1px solid #6b6268;background:#1c1b21cc;padding:10px 12px}
+.opt:hover{border-color:var(--brass)}
+.opt[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.col{display:grid;gap:8px}.col .opt{text-align:left}
+#ask input,#ask textarea{flex:1;width:100%;background:#1c1b21cc;border:0;border-bottom:1px solid var(--brass);padding:6px 4px;font-size:17px;height:44px;border-radius:0}
+#ask textarea{height:44px;line-height:1.8;resize:none}
+#ask input,#ask textarea{background:none!important}#ask .got,#ask p.sub{color:#f1ece6!important}
+.next{background:var(--red);border:0;padding:0 22px;flex:none}
+.err{color:#ff9d8f;font-size:15px;font-size:14px;line-height:1.4;margin-top:4px}.err:empty{display:none}
+#back{position:absolute;left:10px;top:12px;width:48px;height:48px;border:0;background:none;font-size:24px}
+#mute{position:absolute;right:10px;top:12px;border:0;background:none;padding:0 12px;font-size:14px;color:var(--soft)}
+#scene.asking #stare.on{animation:cf .6s ease-in-out both,br 7s ease-in-out infinite alternate;transform-origin:50% 40%}@keyframes br{from{transform:scale(1)}to{transform:scale(1.07)}}
+#talk p{animation:up .8s both}#talk p:nth-child(2){animation-delay:.5s}#talk p:nth-child(3){animation-delay:1s}#talk p:nth-child(4){animation-delay:1.5s}
+#skip{position:absolute;right:14px;bottom:62px;border:0;background:none;padding:0 12px;color:var(--soft)}
+#open{position:absolute;left:22px;right:22px;bottom:66px;border:0;background:var(--red);height:56px;font-weight:700}
+</style>
+<section id="scene" hidden>
+<video id="my" data-f="my" poster="https://onverionbiz.github.io/onmyeong-media/poster-my.jpg" playsinline preload="auto"></video>
+<video id="throw" data-f="throw" playsinline preload="none"></video>
+<video id="talk0" data-f="talk0" playsinline preload="none"></video>
+<video id="voice1" data-f="voice1" playsinline preload="none"></video>
+<video id="un" data-f="un" poster="https://onverionbiz.github.io/onmyeong-media/poster-un.jpg" playsinline preload="auto"></video>
+<video id="unthrow" data-f="unthrow" playsinline preload="none"></video>
+<img id="unstill" src="https://onverionbiz.github.io/onmyeong-media/unstill.jpg" alt="">
+<video id="stare" data-f="stare" poster="https://onverionbiz.github.io/onmyeong-media/poster-stare.jpg" muted loop playsinline preload="none"></video>
+<div id="shade"></div>
+<p id="say" aria-live="polite"></p>
+<div id="ask" hidden></div>
+<button id="back" aria-label="뒤로">←</button>
+<button id="mute">소리 켬</button>
+<button id="skip" hidden>건너뛰기</button>
+<button id="open" hidden>내 엽전 보기</button>
+</section>
+
+<style>
+#res{position:absolute;inset:0;overflow-y:auto;background:var(--bg)}
+#top{padding:34px 22px 26px}
+#top h1{font-size:34px;line-height:1.3}
+#top>p{color:var(--soft)}
+#saju .cap{color:var(--brass);margin-top:14px;line-height:1.5}#saju .cap:empty{display:none}.sj{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:8px;border-block:1px solid var(--line)}
+#saju .sj div{padding:10px 0}
+#saju small{display:block;font-size:14px;color:var(--soft)}
+#saju b{display:block;font-size:34px;line-height:1.25;font-weight:400}
+#saju i{font-style:normal;font-size:14px;color:var(--soft)}
+.talk{padding:0 22px 30px}.talk p+p{margin-top:14px}
+.talk .q{color:var(--brass)}
+#tray{background:#3a0b10;padding:30px 16px 34px}
+#tray h2{font-size:25px;line-height:1.35;padding:0 6px}
+#tray>p{padding:4px 6px 0;color:#e2c9c2}
+#coins{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;margin:22px 0 4px}
+.coin{border:0;background:none;padding:0;min-height:0;text-align:center;font-size:14px;line-height:1.4}
+.coin svg{display:block;width:100%;filter:none;transition:transform .5s}
+.coin.back{color:#c9a7a0}.coin em{display:block;font-style:normal;color:var(--brass)}
+.coin.sel svg{transform:translateY(-4px)}
+.coin.sel span{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.coin.flip svg{animation:fl .7s}
+@keyframes fl{0%{transform:rotateY(180deg)}100%{transform:none}}
+#mon{background:#26080c;margin-top:16px;padding:20px 18px 22px;min-height:200px}
+#mon h3{font-size:23px;line-height:1.35;margin-bottom:8px}
+#mon dl{margin:14px 0 0}#mon dt{color:var(--brass);font-size:15px}#mon dd{margin:0 0 10px}
+#pay{padding:30px 22px}
+#pay h2{font-size:25px;line-height:1.4;margin-bottom:8px}
+#pay button{width:100%;height:58px;margin-top:18px;background:var(--red);border:0;font-weight:700;font-size:18px}
+#pay small,footer{font-size:14px;color:var(--soft);line-height:1.65}
+#pay small{display:block;margin-top:10px}
+footer{padding:22px 22px 84px;border-top:1px solid var(--line)}
+footer button{background:none;border:1px solid #6b6268;padding:0 18px;margin-bottom:14px;color:var(--ink)}
+</style>
+<section id="res" hidden>
+<div id="top"><h1 id="hi"></h1><p id="who"></p><div id="saju"></div></div>
+<div class="talk" id="talk"></div>
+<div id="tray"><h2 id="th"></h2><p id="tp"></p><div id="coins"></div><div id="mon" aria-live="polite"></div></div>
+<div id="pay"></div>
+<nav id="cat2" aria-label="다른 것도 보기"><p>다른 것도 까볼래?</p><button type="button" onclick="document.querySelector('#cat [data-k=총운]').click()">총운</button><button type="button" onclick="document.querySelector('#cat [data-k=풍수]').click()">풍수</button><button type="button" onclick="document.querySelector('#cat [data-k=타입]').click()">체질</button><button type="button" onclick="document.querySelector('#cat [data-k=손금]').click()">손금</button><button type="button" onclick="document.querySelector('#cat [data-k=관상]').click()">관상</button></nav><style>#cat2{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:26px 22px 6px}#cat2 p{grid-column:1/-1;color:var(--brass)}#cat2 button{min-height:46px;padding:0;background:none;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}</style><section id="umRevForm" aria-labelledby="umRevFT">
+<p class="urf-k">後 記</p>
+<h2 id="umRevFT">오늘 얘기, 어땠어?</h2>
+<p class="urf-sub">한 줄이면 돼. 이름은 <b>김xx</b>처럼 성만 남기고 가려서 저장해.</p>
+<div class="urf-event" role="note"><p class="urf-event-t">정성 후기 작성 시 <b>오픈 무료 패키지</b> 증정</p><p class="urf-event-s">30자 이상 쓰고 아래 연락처를 남기면 응모돼. 공개되면 <b>이벤트 후기</b>라고 작게 표시돼.</p></div>
+<div class="urf-row"><span class="urf-lab" id="ufStarLab">별점 <small id="ufStarTxt">눌러 줘</small></span>
+<div class="urf-stars" id="ufStars" role="radiogroup" aria-labelledby="ufStarLab"><button type="button" role="radio" aria-checked="false" data-v="1" aria-label="5점 중 1점">★</button><button type="button" role="radio" aria-checked="false" data-v="2" aria-label="5점 중 2점">★</button><button type="button" role="radio" aria-checked="false" data-v="3" aria-label="5점 중 3점">★</button><button type="button" role="radio" aria-checked="false" data-v="4" aria-label="5점 중 4점">★</button><button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5점 중 5점">★</button></div></div>
+<div class="urf-row"><span class="urf-lab" id="ufTagLab">어떤 얘기였나</span>
+<div class="urf-tags" id="ufTags" role="radiogroup" aria-labelledby="ufTagLab"><button type="button" role="radio" aria-checked="false" data-tag="소름">소름</button><button type="button" role="radio" aria-checked="false" data-tag="눈물·위로">눈물·위로</button><button type="button" role="radio" aria-checked="false" data-tag="직업">직업</button><button type="button" role="radio" aria-checked="false" data-tag="궁합">궁합</button><button type="button" role="radio" aria-checked="false" data-tag="신년운세">신년운세</button></div></div>
+<label class="urf-field" for="ufName"><span>이름 <small>(선택 · 입력해도 자동으로 가려져)</small></span><input id="ufName" type="text" autocomplete="off" maxlength="20" placeholder="예: 김민지"></label>
+<p class="urf-mask" id="ufMask" aria-live="polite">익명으로 저장돼요</p>
+<label class="urf-field" for="ufText"><span>한 줄 후기</span><textarea id="ufText" rows="3" maxlength="120" placeholder="예: 12월 얘기 듣고 소름 돋았어"></textarea></label>
+<p class="urf-count"><span id="ufCount">0</span> / 120 <span class="urf-min" id="ufMinHint">· 정성 후기 30자~</span></p>
+<label class="urf-field" for="ufContact"><span>연락처 <small>(선택 · 카톡 ID 또는 이메일 — 당첨 안내용, 공개 안 됨)</small></span><input id="ufContact" type="text" autocomplete="off" maxlength="100" placeholder="예: kakaoid 또는 name@email.com"></label>
+<p class="urf-priv">비공개 칸이에요. 게시판에는 절대 안 보여.</p>
+<label class="urf-evt" for="ufEventChk"><input type="checkbox" id="ufEventChk"><span>무료 패키지 이벤트 응모 <small>(30자 이상 + 연락처 남김 · 공개 시 '이벤트 후기'로 표시)</small></span></label>
+<button type="button" id="ufSubmit">후기 남기기</button>
+<p class="urf-msg" id="ufMsg" role="status" aria-live="polite"></p>
+<input class="urf-hp" id="ufHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+</section>
+<section id="umShare" aria-labelledby="umShareT">
+<p class="ush-k">共 有</p>
+<h2 id="umShareT">이 얘기, 누구한테 보여 줄래?</h2>
+<p class="ush-sub">운과 명, 신과 나, 그리고 당신. 친구도 자기 여덟 글자로 2027년을 봐.</p>
+<button type="button" id="umShareKakao">카카오톡으로 친구에게 보내기</button>
+<button type="button" id="umShareCopy">링크 복사</button>
+<button type="button" id="umShareChannel">카카오톡 채널 추가 · 무료 알림</button>
+<p class="ush-ch">채널 ‘신년운세 온베리’ — 오늘·한주 운세 알림을 카톡으로 받아 봐.</p>
+<p class="ush-msg" id="umShareMsg" role="status" aria-live="polite"></p>
+</section>
+<footer><button id="again">처음부터 다시</button>
+<p id="foot">명은 AI로 만든 캐릭터예요. 사주는 만세력으로 계산하고, 풀이는 미리 써 둔 문장을 그 결과에 맞춰 보여줘요. 재미와 참고로 봐 주세요. 입력한 내용은 이 화면 안에서만 쓰고 저장하지 않아요.</p></footer>
+</section>
+</div>
+<style>
+#hk{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 26px calc(64px + env(safe-area-inset-bottom));text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;background:radial-gradient(125% 80% at 50% 32%,#2a262f 0%,#18171d 56%,#0b0a0e 100%);opacity:1;transition:opacity .3s ease;--hk-acc:var(--brass)}
+#hk.un{--hk-acc:#8fb0ea}
+#hk.out{opacity:0;pointer-events:none}
+#hk .hk-k{font-size:13px;letter-spacing:.42em;text-indent:.42em;color:var(--hk-acc);opacity:.85}
+#hk .hk-rule{display:block;width:46px;height:1px;margin:-4px 0 4px;background:linear-gradient(90deg,#0000,var(--hk-acc),#0000);opacity:.8}
+#hk .hk-l{margin:0;font-weight:700;opacity:0;transform:translateY(12px);text-wrap:balance;animation:hkUp .36s ease forwards;animation-delay:var(--d,0s)}
+#hk .hk-1{font-size:24px;line-height:1.55;color:var(--ink)}
+#hk .hk-2{font-size:29px;line-height:1.45;color:var(--hk-acc)}
+#hk .hk-3{font-size:26px;line-height:1.5;color:#fff}
+#hk .hk-tap{position:absolute;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));font-size:13px;letter-spacing:.06em;color:var(--soft);opacity:.55}
+@keyframes hkUp{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#hk .hk-l{opacity:1!important;transform:none!important;animation:none!important}#hk{transition:none!important}}
+</style>
+<div id="hk" hidden aria-hidden="true">
+<span class="hk-k">運 · 命</span>
+<i class="hk-rule"></i>
+<p class="hk-l hk-1" style="--d:.05s">거짓말 못 해. 생일 네 글자면 다 보여.</p>
+<p class="hk-l hk-2" style="--d:.85s">네가 숨긴 거, 지금 꺼낸다.</p>
+<p class="hk-l hk-3" style="--d:1.65s">준비됐어? 들어와.</p>
+<span class="hk-tap">화면을 누르면 바로 열려</span>
+</div>
+<script>
+(function(){const el=document.getElementById('hk');if(!el)return;let a=0,b=0,on=false;
+const end=()=>{clearTimeout(a);clearTimeout(b);el.classList.remove('out');el.hidden=true;on=false};
+window.umHook=()=>{if(on)return;on=true;el.classList.toggle('un',document.getElementById('wrap').classList.contains('un'));el.classList.remove('out');el.hidden=false;void el.offsetWidth;a=setTimeout(()=>el.classList.add('out'),2400);b=setTimeout(end,2720)};
+el.addEventListener('click',end)})();
+</script>
+<style id="umRevStyle">
+/* ===== V21: 운·명 실제 후기 게시판(대문 풍수 라인 아래) + 후기 작성칸(결과 글 끝) ===== */
+body.um-front .wrap{height:0}
+body.um-front #gbg{position:absolute;bottom:auto;height:calc((var(--gh) + var(--gt))/2)}
+body.um-front #mainGate{position:absolute!important}
+body.um-front #cat{position:absolute;top:calc((var(--gh) + var(--gt))/2 - 46px);bottom:auto}
+#umRevBoard{display:none}
+body.um-front #umRevBoard{display:block;position:relative;width:min(100%,var(--gw));margin:calc((var(--gh) + var(--gt))/2) auto 0;padding:22px 0 calc(104px + env(safe-area-inset-bottom));background:#1c1b21;color:#eef2f8;font-family:"Noto Serif KR","Apple SD Gothic Neo",serif;letter-spacing:0;text-align:left}
+#umRevBoard .urv-in{max-width:520px;margin:0 auto;padding:0 22px}
+#umRevBoard .urv-hd{text-align:center}
+#umRevBoard .urv-k{margin:0;font-size:12px;letter-spacing:.42em;text-indent:.42em;color:var(--brass);opacity:.85}
+#umRevBoard .urv-rule{display:block;width:46px;height:1px;margin:10px auto 2px;background:linear-gradient(90deg,#0000,var(--brass),#0000);opacity:.8}
+#umRevBoard h2{margin:6px 0 0;font-size:26px;line-height:1.35;font-weight:600;color:#eef2f8;text-wrap:balance}
+#umRevBoard .urv-stat{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--soft)}
+#umRevBoard .urv-stat b{color:var(--brass);font-weight:600}
+#umRevList{display:grid;gap:10px;margin-top:18px}
+.urv-card{background:#232229;border:1px solid var(--line);border-left:2px solid var(--brass);padding:13px 16px 12px}
+.urv-card .urv-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;line-height:1.5;color:var(--soft)}
+.urv-stars{font-size:15px;letter-spacing:.08em;line-height:1}
+.urv-stars b{color:var(--brass);font-weight:400}
+.urv-stars i{color:#4b4650;font-style:normal}
+.urv-tag{border:1px solid rgba(199,154,98,.5);color:var(--brass);padding:1px 9px;font-size:12.5px;line-height:1.6;border-radius:999px;white-space:nowrap}
+.urv-prev{border:1px dashed rgba(255,255,255,.35);color:var(--soft);padding:0 7px;font-size:11.5px;border-radius:999px;white-space:nowrap}
+.urv-date{margin-left:auto;font-size:12px;opacity:.8;white-space:nowrap}
+.urv-text{margin:9px 0 0;font-size:16px;line-height:1.7;color:var(--ink);overflow-wrap:anywhere}
+.urv-name{margin:7px 0 0;font-size:13px;color:var(--soft)}
+.urv-empty{border:1px dashed rgba(199,154,98,.38);padding:26px 16px;text-align:center;background:rgba(255,255,255,.02)}
+.urv-empty p{margin:0;font-size:16px;line-height:1.65;color:var(--ink)}
+.urv-empty small{display:block;margin-top:8px;font-size:13.5px;line-height:1.65;color:var(--soft)}
+.urv-note{margin:14px 0 0;font-size:13px;line-height:1.65;color:var(--soft)}
+#umRevForm{margin:6px 22px 0;padding:26px 0 4px;border-top:1px solid var(--line)}
+#umRevForm .urf-k{margin:0;font-size:12px;letter-spacing:.36em;color:var(--brass)}
+#umRevForm h2{margin:6px 0 0;font-size:23px;line-height:1.4;font-weight:700}
+#umRevForm .urf-sub{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:var(--soft)}
+#umRevForm .urf-sub b{color:var(--brass);font-weight:400}
+#umRevForm .urf-row{margin-top:16px}
+#umRevForm .urf-lab{display:block;margin-bottom:4px;font-size:14px;color:var(--brass)}
+#umRevForm .urf-lab small{font-size:13px;color:var(--soft)}
+.urf-stars{display:flex;gap:2px;margin-left:-2px}
+.urf-stars button{min-width:46px;min-height:48px;padding:0 2px;border:0;background:none;font-size:30px;line-height:1;color:#4b4650}
+.urf-stars button.on{color:var(--brass)}
+.urf-tags{display:flex;flex-wrap:wrap;gap:8px}
+.urf-tags button{min-height:44px;padding:0 14px;border:1px solid #6b6268;background:none;color:var(--ink);font-size:15px}
+.urf-tags button[aria-checked="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.urf-field{display:block;margin-top:16px}
+.urf-field>span{display:block;margin-bottom:4px;font-size:14px;color:var(--brass)}
+.urf-field small{font-size:13px;color:var(--soft)}
+.urf-field input,.urf-field textarea{display:block;width:100%;background:#26252c;border:1px solid var(--line);padding:10px 12px;font-size:16px;line-height:1.6;color:var(--ink);border-radius:0}
+.urf-field textarea{min-height:86px;resize:vertical}
+.urf-field input::placeholder,.urf-field textarea::placeholder{color:#7c7570}
+.urf-mask{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--brass)}
+.urf-count{margin:4px 0 0;text-align:right;font-size:13px;color:var(--soft)}
+#ufSubmit{width:100%;min-height:54px;margin-top:12px;background:var(--red);border:0;color:#fff;font-weight:700;font-size:17px}
+#ufSubmit:disabled{opacity:.6}
+.urf-msg{min-height:1.2em;margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--brass)}
+.urf-msg.err{color:#ff9d8f}
+.urf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+#umRevForm .urf-event{margin-top:14px;padding:12px 14px;border:1px solid rgba(199,154,98,.45);background:rgba(199,154,98,.08)}
+#umRevForm .urf-event-t{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+#umRevForm .urf-event-t b{color:var(--brass);font-weight:700}
+#umRevForm .urf-event-s{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--soft)}
+#umRevForm .urf-event-s b{color:var(--brass);font-weight:400}
+#umRevForm .urf-min{font-size:12.5px;color:var(--soft)}
+#umRevForm .urf-min.ok{color:var(--brass)}
+#umRevForm .urf-priv{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}
+#umRevForm .urf-evt{display:flex;align-items:flex-start;gap:8px;margin-top:14px;font-size:14.5px;line-height:1.5;color:var(--ink);cursor:pointer}
+#umRevForm .urf-evt input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--brass)}
+#umRevForm .urf-evt small{display:block;font-size:12.5px;font-weight:400;color:var(--soft)}
+.urv-evt{border:1px solid rgba(143,176,234,.55);color:#8fb0ea;padding:1px 8px;font-size:12px;line-height:1.6;border-radius:999px;white-space:nowrap}
+#res.tale #umRevForm{display:none}
+#umShare{margin:6px 22px 0;padding:24px 0 4px;border-top:1px solid var(--line)}
+#umShare .ush-k{margin:0;font-size:12px;letter-spacing:.36em;color:var(--brass)}
+#umShare h2{margin:6px 0 0;font-size:22px;line-height:1.4;font-weight:700}
+#umShare .ush-sub{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:var(--soft)}
+#umShareKakao{display:block;width:100%;min-height:54px;margin-top:14px;background:#fee500;border:0;color:#191600;font-weight:700;font-size:17px}
+#umShareCopy{display:block;width:100%;min-height:48px;margin-top:8px;background:none;border:1px solid #6b6268;color:var(--ink);font-size:15px}
+#umShareChannel{display:block;width:100%;min-height:54px;margin-top:8px;background:none;border:1px solid #fee500;color:#fee500;font-weight:700;font-size:16px}
+#umShare .ush-ch{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--soft);text-align:center}
+#umShare .ush-msg{min-height:1.2em;margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--brass)}
+#umShare .ush-msg.err{color:#ff9d8f}
+#res.tale #umShare{display:none}
+</style>
+<section id="umRevBoard" data-endpoint="" data-channel="체험판V21" aria-labelledby="umRevTitle">
+<div class="urv-in">
+<header class="urv-hd">
+<p class="urv-k">實 際 後 記</p>
+<i class="urv-rule" aria-hidden="true"></i>
+<h2 id="umRevTitle">다녀간 사람들</h2>
+<p class="urv-stat" id="umRevStat">아직 후기 0건</p>
+</header>
+<div class="urv-list" id="umRevList"><div class="urv-empty"><p>아직 등록된 후기가 없어요. 첫 번째 후기를 남겨 줘!</p><small>체험판을 끝까지 보면 맨 끝에 후기를 쓰는 칸이 있어.</small></div></div>
+<p class="urv-note" id="umRevNote" hidden></p>
+</div>
+</section>
+<script id="umRevScript">
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var TAGS=['소름','눈물·위로','직업','궁합','신년운세'];
+var MAX=120, LS='um_rev_local_v1';
+
+/* 이름 → '성 + xx' (김민지→김xx, 전→전xx, 빈칸→익명). 원본은 어디에도 남기지 않는다. */
+function maskName(raw){
+  var s=String(raw==null?'':raw);
+  try{ s=s.normalize('NFC'); }catch(e){}
+  try{ s=s.replace(/[^\p{L}]/gu,''); }catch(e){ s=s.replace(/[^가-힣a-zA-Z]/g,''); }
+  if(!s) return '익명';
+  return s.charAt(0)+'xx';
+}
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+/* ---- 대문(#gate 에 'go'가 없을 때)에서만 후기 게시판을 문서 흐름에 펼친다 ---- */
+var gate=$('gate');
+function syncFront(){
+  var front=!!gate && !gate.classList.contains('go');
+  document.body.classList.toggle('um-front',front);
+  if(front){ try{ window.scrollTo(0,0); }catch(e){} }
+}
+if(gate){
+  syncFront();
+  try{ new MutationObserver(syncFront).observe(gate,{attributes:true,attributeFilter:['class']}); }
+  catch(e){ setInterval(syncFront,400); }
+}
+
+/* ---- 저장소 (data-endpoint: Apps Script 웹 앱 …/exec, 비어 있으면 미리보기 모드) ---- */
+var board=$('umRevBoard');
+var endpoint=board ? String(board.getAttribute('data-endpoint')||'').trim() : '';
+var channel=board ? (board.getAttribute('data-channel')||'체험판V21') : '체험판V21';
+var pubCache=[];
+var local=[];
+try{ local=JSON.parse(localStorage.getItem(LS)||'[]'); if(!Array.isArray(local)) local=[]; }catch(e){ local=[]; }
+
+function validReview(r){
+  if(!r||typeof r!=='object') return null;
+  var n=Math.round(Number(r.rating));
+  if(!(n>=1&&n<=5)) return null;
+  var t=String(r.text==null?'':r.text).replace(/\s+/g,' ').trim();
+  if(!t) return null;
+  var tg=String(r.tag||'').trim();
+  /* 공개 응답에서 읽는 칸은 이것뿐 — 연락처 같은 비공개 필드는 애초에 옮기지 않는다 */
+  return {
+    rating:n,
+    tag:TAGS.indexOf(tg)>=0 ? tg : '',
+    name:maskName(r.name),            /* 서버가 보낸 이름도 다시 가린다(클라이언트 재마스킹) */
+    text:Array.from(t).slice(0,MAX).join(''),
+    date:String(r.date||''),
+    event:(r.event===true || r.event===1 || String(r.event==null?'':r.event).trim().toUpperCase()==='Y')
+  };
+}
+function fmtDate(d){
+  var m=String(d||'').match(/(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})/);
+  if(!m) return String(d||'');
+  return m[1]+'.'+('0'+m[2]).slice(-2)+'.'+('0'+m[3]).slice(-2);
+}
+function starHtml(n){
+  var s='';
+  for(var i=1;i<=5;i++) s+= i<=n ? '<b>★</b>' : '<i>★</i>';
+  return s;
+}
+function cardHtml(r,isPrev){
+  var n=Math.max(0,Math.min(5,Math.round(Number(r.rating)||0)));
+  return '<article class="urv-card">'
+    +'<div class="urv-top"><span class="urv-stars" aria-label="별점 5점 중 '+n+'점">'+starHtml(n)+'</span>'
+    +(r.tag?'<span class="urv-tag">'+esc(r.tag)+'</span>':'')
+    +(r.event?'<span class="urv-evt">이벤트 후기</span>':'')
+    +(isPrev?'<span class="urv-prev">미리보기</span>':'')
+    +'<span class="urv-date">'+esc(fmtDate(r.date))+'</span></div>'
+    +'<p class="urv-text">'+esc(r.text)+'</p>'
+    +'<p class="urv-name">'+esc(r.name||'익명')+'</p></article>';
+}
+function render(){
+  if(!board) return;
+  var stat=$('umRevStat'), box=$('umRevList'), note=$('umRevNote');
+  var pub=endpoint ? pubCache : [];
+  var prev=endpoint ? [] : local.slice().reverse();
+  var html='', i;
+  for(i=0;i<pub.length;i++) html+=cardHtml(pub[i],false);
+  for(i=0;i<prev.length;i++) html+=cardHtml(prev[i],true);
+  if(!html){
+    html='<div class="urv-empty"><p>아직 등록된 후기가 없어요. 첫 번째 후기를 남겨 줘!</p><small>체험판을 끝까지 보면 맨 끝에 후기를 쓰는 칸이 있어.</small></div>';
+  }
+  box.innerHTML=html;
+  if(pub.length){
+    var sum=0; for(i=0;i<pub.length;i++) sum+=(Number(pub[i].rating)||0);
+    var avg=Math.round(sum/pub.length*10)/10;
+    stat.innerHTML='<b>★ '+avg.toFixed(1)+'</b> · 후기 '+pub.length+'건';
+  }else if(prev.length){
+    stat.textContent='미리보기 '+prev.length+'건 · 이 기기에만 저장됨';
+  }else{
+    stat.textContent='아직 후기 0건';
+  }
+  if(note){
+    if(!endpoint){
+      note.hidden=false;
+      note.textContent = prev.length
+        ? '후기 저장소를 연결하기 전이라 지금 남긴 후기는 이 기기 미리보기로만 보여. 저장소를 연결하면 승인된 실제 후기가 여기에 쌓여.'
+        : '후기 저장소를 연결하기 전이에요. 연결하면 승인된 실제 후기가 여기에 쌓여.';
+    }else{
+      note.hidden=true; note.textContent='';
+    }
+  }
+}
+var jpN=0;
+function takeList(d){
+  var arr=Array.isArray(d) ? d : ((d&&d.reviews)||[]);
+  pubCache=arr.map(validReview).filter(Boolean);
+  render();
+}
+function fetchList(url){
+  if(!window.fetch) return;
+  fetch(url,{method:'GET',cache:'no-store'}).then(function(r){return r.json()}).then(takeList).catch(function(){});
+}
+function loadPublic(){
+  if(!endpoint) return;
+  var url=endpoint+(endpoint.indexOf('?')>=0?'&':'?')+'action=list';
+  var cb='__umRevCb'+(++jpN);
+  var s=document.createElement('script');
+  var settled=false;
+  var timer=setTimeout(function(){ cleanup(); if(!settled){settled=true; fetchList(url);} }, 7000);
+  function cleanup(){ clearTimeout(timer); try{ delete window[cb]; }catch(e){ window[cb]=undefined; } if(s.parentNode) s.parentNode.removeChild(s); }
+  window[cb]=function(d){ cleanup(); if(settled) return; settled=true; takeList(d); };
+  s.onerror=function(){ cleanup(); if(settled) return; settled=true; fetchList(url); };
+  s.src=url+'&callback='+cb;
+  document.head.appendChild(s);
+}
+render();
+if(endpoint) loadPublic();
+
+/* ---- 결과 글 끝 후기 작성칸 ---- */
+var form=$('umRevForm');
+if(form){
+  var st={rating:0, tag:'', busy:false};
+  var starBox=$('ufStars'), tagBox=$('ufTags'), nameEl=$('ufName'), textEl=$('ufText'), msgEl=$('ufMsg'), cntEl=$('ufCount'), hpEl=$('ufHp');
+  var contactEl=$('ufContact'), evtChk=$('ufEventChk'), minHint=$('ufMinHint');
+
+  function setRating(n){
+    st.rating=n;
+    var bs=starBox.children; for(var i=0;i<bs.length;i++){ bs[i].classList.toggle('on', i<n); bs[i].setAttribute('aria-checked', (i+1===n)?'true':'false'); }
+    $('ufStarTxt').textContent = n ? (n+'점') : '눌러 줘';
+  }
+  starBox.addEventListener('click',function(e){ var b=e.target.closest ? e.target.closest('button[data-v]') : null; if(b) setRating(+b.getAttribute('data-v')); });
+  tagBox.addEventListener('click',function(e){
+    var b=e.target.closest ? e.target.closest('button[data-tag]') : null; if(!b) return;
+    var was=b.getAttribute('aria-checked')==='true';
+    var cs=tagBox.children; for(var i=0;i<cs.length;i++) cs[i].setAttribute('aria-checked','false');
+    if(was){ st.tag=''; } else { b.setAttribute('aria-checked','true'); st.tag=b.getAttribute('data-tag'); }
+  });
+  function refreshMask(){
+    var m=maskName(nameEl.value);
+    $('ufMask').textContent = (m==='익명') ? '익명으로 저장돼요' : (m+' 님으로 저장돼요');
+  }
+  nameEl.addEventListener('input',refreshMask);
+  textEl.addEventListener('input',function(){ cntEl.textContent=String(textEl.value.length); if(minHint) minHint.classList.toggle('ok', Array.from(String(textEl.value||'').replace(/\s+/g,' ').trim()).length>=30); clearErr(); });
+  if(contactEl) contactEl.addEventListener('input',clearErr);
+  if(evtChk) evtChk.addEventListener('change',clearErr);
+  function say(msg,err){ msgEl.textContent=msg||''; msgEl.classList.toggle('err',!!err); }
+  function clearErr(){ if(msgEl.classList.contains('err')){ msgEl.textContent=''; msgEl.classList.remove('err'); } }
+  function resetForm(){
+    setRating(0); st.tag=''; var cs=tagBox.children; for(var i=0;i<cs.length;i++) cs[i].setAttribute('aria-checked','false');
+    nameEl.value=''; textEl.value=''; cntEl.textContent='0'; hpEl.value=''; if(contactEl) contactEl.value=''; if(evtChk) evtChk.checked=false; if(minHint) minHint.classList.remove('ok'); refreshMask();
+  }
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function submit(){
+    if(st.busy) return;
+    var txt=String(textEl.value||'').replace(/\s+/g,' ').trim();
+    if(!st.rating){ say('별점을 먼저 눌러 줘.',true); try{ starBox.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; }
+    if(!st.tag){ say('어떤 얘기였는지 하나만 골라 줘.',true); return; }
+    if(!txt){ say('한 줄 후기를 적어 줘.',true); try{ textEl.focus(); }catch(e){} return; }
+    if(Array.from(txt).length>MAX) txt=Array.from(txt).slice(0,MAX).join('');
+    if(/(01[016789][\-\s.]?\d{3,4}[\-\s.]?\d{4})|([\w.+-]+@[\w-]+\.[\w.]+)/.test(txt)){ say('전화번호·이메일은 남길 수 없어. 지워 주고 다시 눌러 줘.',true); return; }
+    var masked=maskName(nameEl.value);   /* 원본 이름은 보내지 않는다 — 마스킹한 값만 */
+    var contact=String(contactEl?contactEl.value:'').replace(/\s+/g,'').slice(0,100);
+    var wantEvent=!!(evtChk&&evtChk.checked);
+    var tLen=Array.from(txt).length;
+    if(wantEvent){
+      if(tLen<30){ say('이벤트는 30자 이상 후기여야 응모돼. 조금만 더 써 줘.',true); try{ textEl.focus(); }catch(e){} return; }
+      if(!contact){ say('이벤트 응모에는 연락처(카톡 ID 또는 이메일)를 남겨야 해. 공개는 안 돼.',true); try{ contactEl.focus(); }catch(e){} return; }
+    }
+    /* 이벤트 후기 = 정성(30자 이상) + 연락처 + 응모 체크. 공개 카드에 '이벤트 후기' 배지로 표시된다 */
+    var evt=(wantEvent && tLen>=30 && !!contact);
+    var payload={rating:st.rating, tag:st.tag, name:masked, text:txt, channel:channel, hp:hpEl.value, contact:contact, event:evt};
+    if(!endpoint){
+      var d=new Date();
+      local.push({rating:st.rating, tag:st.tag, name:masked, text:txt, date:d.getFullYear()+'.'+pad2(d.getMonth()+1)+'.'+pad2(d.getDate()), event:evt});
+      if(local.length>30) local=local.slice(-30);
+      try{ localStorage.setItem(LS, JSON.stringify(local)); }catch(e){}
+      render();
+      say('미리보기로 저장됐어. 맨 첫 페이지(대문) 아래 후기 게시판에 보여.'+(evt?' 저장소를 연결하면 이벤트 응모까지 실제로 접수돼.':' 저장소를 연결하면 승인 후 올라가.'),false);
+      resetForm();
+      return;
+    }
+    st.busy=true; $('ufSubmit').disabled=true;
+    /* Apps Script 웹 앱은 CORS 헤더가 없어 no-cors text/plain POST 로 보낸다(프리플라이트 없음) */
+    fetch(endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+      .then(function(){ st.busy=false; $('ufSubmit').disabled=false; say(evt?'후기 고마워. 이벤트 응모도 함께 접수됐어. 대표가 확인하고 게시판에 올려 줄게.':'후기 고마워. 대표가 확인하고 게시판에 올려 줄게.',false); resetForm(); })
+      .catch(function(){ st.busy=false; $('ufSubmit').disabled=false; say('지금은 접수가 안 됐어. 잠시 뒤에 다시 눌러 줘.',true); });
+  }
+  $('ufSubmit').addEventListener('click',submit);
+  refreshMask();
+}
+
+/* ---- 공유: 카카오톡으로 친구에게 보내기 (SDK는 누를 때만 불러온다 · 실패하면 링크 복사) ---- */
+var shareSec=$('umShare');
+if(shareSec){
+  var KAKAO_KEY='9c7468a3ac600ff9d8909356548031be';
+  var KAKAO_SDK='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+  var SHARE_URL='https://onverion.com/';
+  var SHARE_IMG='https://onverionbiz.github.io/onmyeong-media/gate.jpg';
+  var SHARE_TITLE='운명 신년운세 체험판';
+  var SHARE_DESC='운과 명, 신과 나, 그리고 당신. 생일 네 글자로 보는 2027 신년운세.';
+  var sMsg=$('umShareMsg');
+  function shareSay(m,err){ if(!sMsg) return; sMsg.textContent=m||''; sMsg.classList.toggle('err',!!err); }
+  function legacyCopy(silent){
+    try{
+      var t=document.createElement('textarea'); t.value=SHARE_URL; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.left='-9999px';
+      document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+      if(!silent) shareSay('링크를 복사했어. 카톡에 붙여 넣어 줘.',false);
+      return true;
+    }catch(e){ if(!silent) shareSay('링크: '+SHARE_URL,false); return false; }
+  }
+  function copyLink(){
+    try{
+      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(SHARE_URL).then(function(){ shareSay('링크를 복사했어. 카톡에 붙여 넣어 줘.',false); }).catch(function(){ legacyCopy(false); }); return; }
+    }catch(e){}
+    legacyCopy(false);
+  }
+  function sendKakao(){
+    var K=window.Kakao;
+    if(!K || !K.Share || !K.Share.sendDefault){ copyLink(); return; }
+    try{
+      if(K.isInitialized && !K.isInitialized()) K.init(KAKAO_KEY);
+      K.Share.sendDefault({
+        objectType:'feed',
+        content:{ title:SHARE_TITLE, description:SHARE_DESC, imageUrl:SHARE_IMG, link:{ mobileWebUrl:SHARE_URL, webUrl:SHARE_URL } },
+        buttons:[{ title:'내 신년운세 보기', link:{ mobileWebUrl:SHARE_URL, webUrl:SHARE_URL } }]
+      });
+      shareSay('카카오톡이 열렸어. 보낼 친구를 골라 줘.',false);
+    }catch(e){ copyLink(); }
+  }
+  function withKakao(cb,onFail){
+    if(window.Kakao && window.Kakao.Share){ cb(); return; }
+    var done=false;
+    var sc=document.createElement('script');
+    sc.src=KAKAO_SDK; sc.crossOrigin='anonymous';
+    sc.onload=function(){ if(done) return; done=true; cb(); };
+    sc.onerror=function(){ if(done) return; done=true; if(onFail){ onFail(); return; } var c=legacyCopy(true); shareSay(c?'카카오 SDK를 못 불러왔어. 링크를 복사했어 — 카톡에 붙여 넣어 줘.':'카카오 SDK를 못 불러왔어. 링크: '+SHARE_URL,false); };
+    document.head.appendChild(sc);
+  }
+  $('umShareKakao').addEventListener('click',function(){ withKakao(sendKakao); });
+  $('umShareCopy').addEventListener('click',copyLink);
+  /* ---- 카카오톡 채널 추가(신년운세 온베리 _zXxnkX): 모바일은 SDK addChannel, PC·실패 시 채널 페이지 새 탭 ---- */
+  var CHANNEL_PID='_zXxnkX';
+  var CHANNEL_URL='https://pf.kakao.com/_zXxnkX/friend';
+  var chBtn=$('umShareChannel');
+  if(chBtn){
+    var isMobileUA=function(){ return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||''); };
+    var openChannelTab=function(){
+      var w=null;
+      try{ w=window.open(CHANNEL_URL,'_blank'); if(w) w.opener=null; }catch(e){}
+      if(w) shareSay('카카오톡 채널이 열렸어. 화면에서 \'추가\'를 눌러 줘.',false);
+      else shareSay('카카오톡에서 채널 \'신년운세 온베리\'(_zXxnkX)을 검색해 줘.',false);
+    };
+    var addChannel=function(){
+      if(!isMobileUA()){ openChannelTab(); return; }
+      var K=window.Kakao;
+      if(!K){ openChannelTab(); return; }
+      try{ if(!(K.isInitialized && K.isInitialized())) K.init(KAKAO_KEY); }catch(e){ openChannelTab(); return; }
+      if(!(K.Channel && K.Channel.addChannel)){ openChannelTab(); return; }
+      var fell=false;
+      var fail=function(){ if(fell) return; fell=true; openChannelTab(); };
+      try{
+        K.Channel.addChannel({ channelPublicId: CHANNEL_PID }, function(){
+          shareSay('카카오톡에서 채널 \'신년운세 온베리\' 추가 창이 열렸어. \'추가\'를 눌러 줘.',false);
+        }, fail);
+      }catch(e){ fail(); }
+    };
+    chBtn.addEventListener('click',function(){ if(!isMobileUA()){ openChannelTab(); return; } withKakao(addChannel, openChannelTab); });
+  }
+}
+})();
+</script>
+
+<script>const U8=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));const VF={"my":"https://onverionbiz.github.io/onmyeong-media/video-my.mp4","throw":"https://onverionbiz.github.io/onmyeong-media/video-throw.mp4","talk0":"https://onverionbiz.github.io/onmyeong-media/video-talk0-full.mp4","voice1":"https://onverionbiz.github.io/onmyeong-media/video-voice1-full.mp4","un":"https://onverionbiz.github.io/onmyeong-media/video-un.mp4","unthrow":"https://onverionbiz.github.io/onmyeong-media/video-unthrow.mp4","stare":"https://onverionbiz.github.io/onmyeong-media/video-stare.mp4"},AF={"gong":"https://onverionbiz.github.io/onmyeong-media/audio-gong.mp3","bowl":"https://onverionbiz.github.io/onmyeong-media/audio-bowl.mp3","heart":"https://onverionbiz.github.io/onmyeong-media/audio-heart.mp3","rise":"https://onverionbiz.github.io/onmyeong-media/audio-rise.mp3","amb":"https://onverionbiz.github.io/onmyeong-media/audio-amb.mp3"};for(const v of document.querySelectorAll('video[data-f]')){v.onerror=()=>{if(v.src.includes('-full.'))v.src=v.src.replace('-full','')};v.src=VF[v.dataset.f];VF[v.dataset.f]=null}</script>
+
+
+
+
+
+<nav id="cat" aria-label="하나씩 까보는 거"><button type="button" data-k="총운">총운</button><button type="button" data-k="풍수">풍수</button><button type="button" data-k="타입">체질</button><button type="button" data-k="손금">손금</button><button type="button" data-k="관상">관상</button></nav><div id="gbg"></div><style>:root{--gh:100vh}@supports(height:100dvh){:root{--gh:100dvh}}:root{--gw:min(100vw,560px,calc(var(--gh)*.6171));--gt:calc(var(--gw)/.6171)}#gbg{position:fixed;inset:0;z-index:998;background:#1c1b21}#gbg[hidden]{display:none}#mainGate{inset:calc((var(--gh) - var(--gt))/2) auto auto calc((100vw - var(--gw))/2)!important;width:var(--gw)!important;height:var(--gt)!important}@media(min-aspect-ratio:65/100){#mainGate{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}}@media(max-aspect-ratio:58/100){#mainGate{-webkit-mask-image:linear-gradient(#000 90%,#0000);mask-image:linear-gradient(#000 90%,#0000)}}#cat{position:fixed;left:calc((100vw - var(--gw))/2);bottom:calc((var(--gh) - var(--gt))/2);z-index:1000;width:var(--gw);height:46px;padding:0 14px;display:flex}#cat[hidden]{display:none}#cat button{flex:1;min-height:44px;padding:0;border:0;background:none;color:rgba(238,242,248,.8);font:400 16px "Noto Serif KR","Apple SD Gothic Neo",serif;letter-spacing:.12em;text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.9);cursor:pointer}#cat button:active{transform:scale(.94)}</style><div id="tool" hidden><button type="button" id="toolX">← 메인으로</button></div><style>#tool{position:fixed;inset:0;z-index:1200;background:#121113;display:flex;flex-direction:column}#tool[hidden]{display:none}#tool iframe{flex:1;width:100%;border:0;display:block}#toolX{flex:none;min-height:46px;padding:0 18px;text-align:left;background:#1c1b21;color:#ece8e2;border:0;border-bottom:1px solid #413c42;font:16px "Gowun Batang",serif;cursor:pointer}</style><iframe id="mainGate" title="운명 메인페이지" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:999;background:#1c1b21" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot; /&gt;
+    &lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot; /&gt;
+    &lt;link rel=&quot;icon&quot; href=&quot;data:,&quot; /&gt;
+    &lt;title&gt;운명 메인페이지 2안&lt;/title&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+    &lt;link
+      href=&quot;https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&amp;display=swap&quot;
+      rel=&quot;stylesheet&quot;
+    /&gt;
+    &lt;style&gt;
+      * { box-sizing: border-box; }
+      /* 선택 시 떠오름(--lift)이 뚝 끊기지 않고 부드럽게 이어지게 */
+      @property --lift {
+        syntax: &quot;&lt;length&gt;&quot;;
+        inherits: false;
+        initial-value: 0px;
+      }
+      html, body { height: 100%; }
+      /* 실제로 보이는 화면 높이. 링크로 열면 카카오톡·브라우저 상·하단
+         바가 높이를 먹어, 그만큼 줄어든 높이가 기준이 된다.
+         JS가 visualViewport로 더 정확히 재서 --app-h를 덮어쓴다 */
+      :root { --app-h: 100vh; }
+      @supports (height: 100svh) {
+        :root { --app-h: 100svh; }
+      }
+      body {
+        margin: 0;
+        min-height: var(--app-h);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #1c1b21;
+        color: #eef2f8;
+        font-family: &quot;Noto Serif KR&quot;, &quot;Apple SD Gothic Neo&quot;, serif;
+        overflow: hidden;
+      }
+
+      /* 무대: 스마트폰 한 화면, 데스크톱에서는 가운데 기둥으로.
+         핵심은 가로:세로 비율을 지키는 것. 보이는 높이가 짧아지면
+         (링크를 브라우저·카카오톡으로 열 때 상·하단 바가 먹는 경우)
+         너비를 같이 줄여 전체 구도를 그대로 축소한다. 예전에는
+         너비는 그대로고 높이만 짧아져 명 머리가 글자까지 올라오고
+         구도가 눌려 보였다. 기준 비율은 세로가 가로의 1.8배 —
+         이 비율에서 옴마니가 영문 줄과 겹치고 명 머리가
+         글자와 겹치지 않는, 앱에서 보던 구도 그대로다.
+         높이가 넉넉하면 너비가 화면을 다 채워 예전과 같고,
+         짧으면 양옆에 같은 먹색 여백이 생길 뿐 잘리거나 눌리지 않는다 */
+      .stage {
+        position: relative;
+        flex: none;
+        height: var(--app-h);
+        width: min(100%, 560px);
+        overflow: hidden;
+        /* 글자·옴마니 크기를 화면 너비가 아니라 무대 너비(cqw) 기준으로
+           잡아, 폰이든 데스크톱이든 캡처와 같은 비율로 보이게 한다.
+           --s는 폰 글자 확대 설정으로 글자가 넘칠 때만 JS가 줄이는 배율 */
+        container-type: inline-size;
+        --s: 1;
+        /* 카피와 옴마니가 함께 쓰는 맨 위 기준점. 둘 다 이 값에서
+           출발하므로, 링크로 열어 화면 높이가 줄어도 옴마니만
+           따로 내려가지 않고 글씨와의 겹침이 그대로 고정된다 */
+        --copy-top: max(calc(var(--app-h) * 0.042), env(safe-area-inset-top, 0px));
+        /* 배경 전체 먹색 한 톤: 기준 사진 배경(다크회색)에서 샘플링한 색 */
+        background: #1c1b21;
+      }
+      /* 카피: 맨 위, 한 줄. 두 줄 모두 화면 정중앙, 양쪽 여백 같게.
+         자간(letter-spacing)은 마지막 글자 뒤에도 붙어 센터가
+         밀리므로, 마지막 글자(.last)만 자간을 없애 보정한다 */
+      .copy {
+        position: absolute;
+        top: var(--copy-top);
+        left: 0; right: 0;
+        z-index: 6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 16px;
+        /* 운명 글자가 살아 있게: 카피 전체가 아주 천천히 떠오른다 */
+        animation: copyFloat 6s ease-in-out infinite alternate;
+      }
+      .copy p {
+        margin: 0;
+        width: 100%;
+        font-weight: 300;
+        line-height: 1.3;
+        color: rgba(238, 242, 248, 0.92);
+        white-space: nowrap;
+      }
+      /* 두 줄로 나누고 줄마다 크기를 다르게: 둘째 줄 &#x27;그리고 당신.&#x27;이
+         한 단계 크다. 크기는 대표님 캡처 비율 그대로다(첫 줄이 무대
+         너비의 약 54%, 둘째 줄 약 51%, 영문 약 76% 차지).
+         예전 vw+상한 방식은 데스크톱 캡처에서 글자만 작아져 캡처와
+         달라 보였다 */
+      .copy .line1 {
+        font-size: calc(6.19cqw * var(--s));
+        letter-spacing: 0.16em;
+      }
+      .copy .line2 {
+        margin-top: calc(1.1cqw * var(--s));
+        font-size: calc(7.78cqw * var(--s));
+        letter-spacing: 0.22em;
+      }
+      .copy .en {
+        margin-top: calc(2.95cqw * var(--s));
+        font-size: calc(3.31cqw * var(--s));
+        font-weight: 400;
+        letter-spacing: 0.28em;
+        color: rgba(238, 242, 248, 0.46);
+      }
+      .copy .last { letter-spacing: 0; }
+      /* 옴마니반메훔 표식: 가운데, 영문 글씨와 겹치는 원래 위치에
+         기울어지지 않게 고정한다. 카피와 같은 기준점(--copy-top)에서
+         출발하되, 내려오는 거리에 글자 배율(--s)은 곱하지 않는다.
+         --s는 폰 글자 확대 설정을 되돌리는 배율이라 글자는 원래
+         크기로 돌아오지만, 이미지에까지 곱하면 옴자만 위로 올라가
+         글자 확대 폰과 웹 브라우저에서 위치가 달라졌다(원본 캡처는
+         확대 폰에서 찍힌 겹친 모습이 기준이다).
+         영문 글자 윗선은 카피 맨 위에서 약 23cqw, 옴자 그림
+         윗부분은 이미지 상단에서 약 2.2cqw 아래라 15.8cqw에 두면
+         원호 맨 위가 영문 윗선보다 약 5cqw 위에서 시작해
+         옴자가 영문 줄 위에 겹쳐 앉는 원본 구도가 된다.
+         너비도 무대 기준이라 폰에서 보던 크기가 데스크톱에서도 같다 */
+      .ommani {
+        position: absolute;
+        top: calc(var(--copy-top) + 15.8cqw);
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(43cqw, 330px);
+        z-index: 1;
+        opacity: 1;
+        pointer-events: none;
+        user-select: none;
+        /* 카피 떠오름(copyFloat)과 같은 박자로 같이 움직여
+           글씨와의 겹침이 흔들리지 않게 한다. 떠오름은
+           가운데 정렬 transform과 안 부딪히게 별도 translate로 준다.
+           옴자는 돌지 않고 제자리에 가만히 있는다 */
+        animation: omFloat 6s ease-in-out infinite alternate;
+      }
+
+      /* 인물: 원본 오려낸 그대로, 크게 겹쳐서 */
+      .person {
+        position: absolute;
+        z-index: 2;
+        pointer-events: none;
+        user-select: none;
+        /* 인물은 끝까지 선명하게. 맨 아래 끝단에서만 짧게 풀어
+           잘린 경계선만 없앤다 */
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.78) 91%, rgba(0, 0, 0, 0.38) 96%, transparent 99.5%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.78) 91%, rgba(0, 0, 0, 0.38) 96%, transparent 99.5%);
+        transition: filter 0.7s ease, --lift 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform, filter;
+        /* 선택 시 떠오르는 높이는 --lift로 받아 숨쉬기 움직임과 합친다 */
+        --lift: 0px;
+        transform-origin: 50% 100%;
+      }
+      .person.un {
+        /* 원본(un-original-2026-12-23) 비율 그대로 다시 뽑은 컷.
+           머리 전체가 화면 안에 들어오고 머리 위·왼쪽에 여백이 남는 자리.
+           얼굴·파란 띠는 원본 픽셀 그대로, 머리에 묻은 파란 기만 걷어내
+           검은 머리로 복원했다(un-original-blackhair). 하단은 이미지에
+           먹색(#1c1b21)으로 녹여 구워 넣고, 경계가 남지 않게 공통
+           하단 마스크로 한 번 더 거의 투명하게 풀었다 */
+        /* 앞으로 당김: 좌우 중심은 그대로, 더 크게 키우고 아래로 내린다.
+           명을 올린 만큼 같이 살짝 올려 두 얼굴의 높이 관계를 지킨다 */
+        width: min(538px, 96%);
+        left: -24%;
+        bottom: calc(var(--app-h) * 0.127);
+        /* 운: 느리게 숨 쉬듯 오르내린다 */
+        animation: breatheUn 7s ease-in-out infinite alternate;
+      }
+      .person.myeong {
+        /* 앞으로 당김: 좌우 중심은 그대로, 더 크게 키우고 아래로 내린다.
+           탈 오른쪽 끝(원본 폭의 약 87% 지점)이 화면 안에 들어온다 */
+        width: min(526px, 94%);
+        right: -15%;
+        /* 예전 -4dvh는 옷 밑단이 화면 밖으로 나가 붉은 옷이
+           아래 끝에서 뚝 잘렸다. 이미지 너비 기준으로 살짝 올려
+           (폰 높이와 상관없이) 밑단 풀림이 화면 안에서 끝나고
+           아래에 먹색 여백이 남게 한다 */
+        bottom: calc(94cqw * -0.025);
+        z-index: 3;
+        /* 명: 운과 박자를 어긋나게, 조금 더 가볍게 숨 쉰다 */
+        animation: breatheMyeong 5.6s ease-in-out -2.4s infinite alternate;
+        /* 공통 마스크보다 조금 일찍 풀어, 화면 아래 끝에 닿기 전에
+           옷이 배경으로 다 녹아 경계선이 남지 않게 한다 */
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, rgba(0, 0, 0, 0.78) 88%, rgba(0, 0, 0, 0.38) 93%, transparent 97%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 80%, rgba(0, 0, 0, 0.78) 88%, rgba(0, 0, 0, 0.38) 93%, transparent 97%);
+        /* 옷 색은 원본 그대로. 채도 조정 없이 전체 필터도 걸지 않는다.
+           비녀는 캡처 속 금비녀 그대로: 붉은 방울이 달린 작은 금구름
+           비녀가 든 원본 파일(myeong-person-original)을 쓴다.
+           봉황 비녀 버전은 쓰지 않는다 */
+      }
+      .stage[data-choice=&quot;un&quot;] .person.un { --lift: -10px; }
+      .stage[data-choice=&quot;un&quot;] .person.myeong { filter: brightness(0.72) saturate(0.79); }
+      .stage[data-choice=&quot;myeong&quot;] .person.myeong { --lift: -10px; }
+      .stage[data-choice=&quot;myeong&quot;] .person.un { filter: brightness(0.62) saturate(0.92) contrast(1.03); }
+
+      /* 하단 선택 */
+      .choice { position:absolute;left:0;right:0;bottom:0;z-index:6;padding:min(14px,3.5cqw) 22px calc(min(52px,13cqw) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(to top,rgba(16,15,20,0.55) 0%,rgba(16,15,20,0.35) 58%,rgba(16,15,20,0) 100%);  }
+      .choice .row { display:grid;grid-template-columns:1fr 1fr;align-items:start;  }
+      .choice::before { content:&quot;&quot;;position:absolute;left:50%;top:min(16px,4cqw);bottom:calc(min(52px,13cqw) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + calc(1.2cqw * var(--s)));width:1px;transform:translateX(-0.5px);background:rgba(238,242,248,0.38);pointer-events:none;  }
+      .choice button { display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-height:auto;padding:0 4px 0; flex: 1; background: none; border: 0; color: rgba(238, 242, 248, 0.8); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85), 0 0 3px rgba(0, 0, 0, 0.9); font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.18s ease, color 0.3s ease; }
+      /* 눌렀을 때 바로 반응한다 */
+      .choice button:active { transform: scale(0.94); }
+      .choice button .name {
+        display: block;
+        /* 하단 글자도 캡처 비율대로 무대 너비 기준 */
+        font-size: calc(7.75cqw * var(--s));
+        font-weight: 300;
+        letter-spacing: 0.5em;
+        text-indent: 0.5em;
+        line-height: 1.25;
+        /* 운·명 글자가 은은하게 숨 쉬듯 빛난다 */
+        animation: nameGlow 4.5s ease-in-out infinite alternate;
+      }
+      .choice button:last-child .name { animation-delay: -2.2s; }
+      /* &#x27;운&#x27; 글자만 남자 인물 안쪽(왼쪽 가슴 위)으로 넣는다.
+         &#x27;운에게 묻다&#x27;와 파란 실줄은 제자리 그대로 */
+      #btn-un .name {
+        transform: none;
+      }
+      /* &#x27;명&#x27; 글자도 오른쪽 여자 인물 안쪽으로, 운과 같은 거리만큼
+         대칭으로 옮겨 양쪽 중심을 맞춘다.
+         &#x27;명에게 묻다&#x27;와 빨간 실줄은 제자리 그대로 */
+      #btn-myeong .name {
+        transform: none;
+      }
+      /* &#x27;운에게 묻다&#x27;·&#x27;명에게 묻다&#x27; 밑 실줄: 파란 실줄은 운에게 묻다 밑,
+         빨간 실줄은 명에게 묻다 밑. 양끝이 스르륵 사라지는 가는 실 한 가닥 */
+      .choice button .thread { position:relative;display:block;flex:none;width:calc(25cqw * var(--s));height:1px;transform:scaleY(0.4);margin:calc(2.2cqw * var(--s)) auto calc(1.8cqw * var(--s));border-radius:0; transition: width 0.25s ease, filter 0.25s ease; }
+      .choice button .thread.blue { background:#6a9af0;box-shadow:none; }
+      .choice button .thread.red { background:#e04d46;box-shadow:none; }
+      .choice button:hover .thread, .choice button:active .thread {
+        width: calc(28cqw * var(--s));
+        filter: brightness(1.25);
+      }
+      .choice button .line { margin-top:calc(1.6cqw * var(--s));line-height:1.3; display: block; font-size: calc(3.88cqw * var(--s)); font-weight: 300; letter-spacing: 0.18em; text-indent: 0.18em; white-space: nowrap; }
+      /* 파란·빨간 실줄 밑 타로 클릭 / 점사 클릭 */
+      .choice .sub-row { display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:calc(-1.5cqw * var(--s));  }
+      .choice button.sub-btn { position:relative;min-height:auto;padding:calc(1.4cqw * var(--s)) 4px calc(1cqw * var(--s));line-height:1.3; font-size: calc(4.35cqw * var(--s)); font-weight: 300; letter-spacing: 0.22em; text-indent: 0.22em; white-space: nowrap; color: rgba(238,242,248,0.92); text-shadow: 0 1px 10px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.95); }
+      /* 골랐을 때 글자 밑에 실줄이 스르륵 그어진다 */
+      .choice button.sub-btn::after {
+        content: &quot;&quot;;
+        position: absolute;
+        left: 50%;
+        bottom: calc(0.5cqw * var(--s));
+        width: calc(10cqw * var(--s));
+        height: max(1.5px, 0.38cqw);
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, rgba(238, 242, 248, 0.85) 20%, rgba(238, 242, 248, 0.85) 80%, transparent);
+        transform: translateX(-50%) scaleX(0);
+        transition: transform 0.35s ease;
+      }
+      .choice button.sub-btn[aria-pressed=&quot;true&quot;] {
+        color: #fff;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85), 0 0 14px rgba(238, 242, 248, 0.5);
+      }
+      .choice button.sub-btn[aria-pressed=&quot;true&quot;]::after {
+        transform: translateX(-50%) scaleX(1);
+      }
+      .choice button[aria-pressed=&quot;true&quot;] { color: #fff; }
+      .choice button[aria-pressed=&quot;true&quot;] .name { color: #fff; }
+      .choice button:focus-visible {
+        outline: 1px solid rgba(238, 242, 248, 0.7);
+        outline-offset: -4px;
+      }
+      /* 원본 자체의 움직임: 인물 숨쉬기, 글자 떠오름 */
+      @keyframes breatheUn {
+        from { transform: translateY(var(--lift)) scale(1); }
+        to { transform: translateY(calc(var(--lift) - 7px)) scale(1.008); }
+      }
+      @keyframes breatheMyeong {
+        from { transform: translateY(var(--lift)) scale(1); }
+        to { transform: translateY(calc(var(--lift) - 6px)) scale(1.007); }
+      }
+      @keyframes copyFloat {
+        from { transform: translateY(0); }
+        to { transform: translateY(-3px); }
+      }
+      @keyframes omFloat {
+        from { translate: 0 0; }
+        to { translate: 0 -3px; }
+      }
+      @keyframes nameGlow {
+        from { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85), 0 0 3px rgba(0, 0, 0, 0.9); }
+        to { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85), 0 0 14px rgba(238, 242, 248, 0.45); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .person, .choice button, .choice button.sub-btn::after { transition: none; }
+        .copy, .person, .choice button .name, .ommani { animation: none; }
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class=&quot;stage&quot; id=&quot;stage&quot; data-choice=&quot;&quot;&gt;
+      &lt;header class=&quot;copy&quot;&gt;
+        &lt;p class=&quot;line1&quot;&gt;운과 명, 신과 나&lt;span class=&quot;last&quot;&gt;,&lt;/span&gt;&lt;/p&gt;
+        &lt;p class=&quot;line2&quot;&gt;그리고 당신&lt;span class=&quot;last&quot;&gt;.&lt;/span&gt;&lt;/p&gt;
+        &lt;p class=&quot;en&quot; lang=&quot;en&quot;&gt;THE THREADS OF YOUR DESTIN&lt;span class=&quot;last&quot;&gt;Y&lt;/span&gt;&lt;/p&gt;
+      &lt;/header&gt;
+
+      &lt;img class=&quot;ommani&quot; src=&quot;https://onverionbiz.github.io/onmyeong-media/ommani.webp&quot; alt=&quot;&quot; aria-hidden=&quot;true&quot; /&gt;
+      &lt;img class=&quot;person un&quot; src=&quot;https://onverionbiz.github.io/onmyeong-media/person-un.webp&quot; alt=&quot;운&quot; /&gt;
+      &lt;img class=&quot;person myeong&quot; src=&quot;https://onverionbiz.github.io/onmyeong-media/person-myeong.webp&quot; alt=&quot;명&quot; /&gt;
+
+      &lt;nav class=&quot;choice&quot; aria-label=&quot;운과 명, 타로와 점사 중 선택&quot;&gt;
+        &lt;div class=&quot;row&quot;&gt;
+          &lt;button type=&quot;button&quot; id=&quot;btn-un&quot; aria-pressed=&quot;false&quot;&gt;
+            &lt;span class=&quot;name&quot;&gt;운&lt;/span&gt;
+            &lt;span class=&quot;line&quot;&gt;운에게 묻다&lt;/span&gt;
+            &lt;span class=&quot;thread blue&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;button type=&quot;button&quot; id=&quot;btn-myeong&quot; aria-pressed=&quot;false&quot;&gt;
+            &lt;span class=&quot;name&quot;&gt;명&lt;/span&gt;
+            &lt;span class=&quot;line&quot;&gt;명에게 묻다&lt;/span&gt;
+            &lt;span class=&quot;thread red&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;sub-row&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;sub-btn&quot; id=&quot;btn-taro&quot; aria-pressed=&quot;false&quot;&gt;타로 열기&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;sub-btn&quot; id=&quot;btn-jeomsa&quot; aria-pressed=&quot;false&quot;&gt;점사 열기&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/nav&gt;
+    &lt;/main&gt;
+
+    &lt;script&gt;
+      (function () {
+        var stage = document.getElementById(&quot;stage&quot;);
+        var buttons = {
+          un: document.getElementById(&quot;btn-un&quot;),
+          myeong: document.getElementById(&quot;btn-myeong&quot;),
+        };
+        function choose(key) {
+          var next = stage.getAttribute(&quot;data-choice&quot;) === key ? &quot;&quot; : key;
+          stage.setAttribute(&quot;data-choice&quot;, next);
+          for (var k in buttons) {
+            buttons[k].setAttribute(&quot;aria-pressed&quot;, k === next ? &quot;true&quot; : &quot;false&quot;);
+          }
+        }
+        buttons.un.addEventListener(&quot;click&quot;, function () { parent.postMessage({unmyeongWho:&quot;un&quot;},&quot;*&quot;); });
+        buttons.myeong.addEventListener(&quot;click&quot;, function () { parent.postMessage({unmyeongWho:&quot;myeong&quot;},&quot;*&quot;); });
+
+        /* 줄 밑 타로 클릭 / 점사 클릭: 하나만 골라지고,
+           같은 것을 다시 누르면 풀린다 */
+        var subButtons = {
+          taro: document.getElementById(&quot;btn-taro&quot;),
+          jeomsa: document.getElementById(&quot;btn-jeomsa&quot;),
+        };
+        function chooseSub(key) {
+          var next = stage.getAttribute(&quot;data-sub-choice&quot;) === key ? &quot;&quot; : key;
+          stage.setAttribute(&quot;data-sub-choice&quot;, next);
+          for (var k in subButtons) {
+            subButtons[k].setAttribute(&quot;aria-pressed&quot;, k === next ? &quot;true&quot; : &quot;false&quot;);
+          }
+        }
+        subButtons.taro.addEventListener(&quot;click&quot;, function () { parent.postMessage({unmyeongWho:&quot;un&quot;},&quot;*&quot;); });
+        subButtons.jeomsa.addEventListener(&quot;click&quot;, function () { parent.postMessage({unmyeongWho:&quot;myeong&quot;},&quot;*&quot;); });
+
+        /* 폰 글자 확대 설정이 켜져 있으면 글자만 커져 영문 줄이
+           무대 밖으로 잘린다. 그때만 배율(--s)을 줄여 캡처 비율
+           (영문이 무대 너비의 약 76%)로 되돌린다 */
+        var en = stage.querySelector(&quot;.copy .en&quot;);
+        function fitText() {
+          stage.style.setProperty(&quot;--s&quot;, &quot;1&quot;);
+          var ratio = en.scrollWidth / stage.clientWidth;
+          /* 정상 화면에서는 영문이 무대의 약 76~92%라 걸리지 않고,
+             글자 확대 때문에 실제로 잘릴 때만 걸린다 */
+          if (ratio &gt; 0.98) {
+            stage.style.setProperty(&quot;--s&quot;, String(0.76 / ratio));
+          }
+        }
+        /* 보이는 화면 높이를 직접 재서 무대에 넘긴다. 브라우저·
+           카카오톡 상·하단 바가 차지한 만큼 뺀 높이라, 링크로
+           열어도 구도가 눌리지 않고 비율대로 축소된다.
+           바가 나타나거나 사라지면 다시 재서 맞춘다.
+           손가락 확대(줌) 중에는 재지 않아 화면이 튀지 않는다 */
+        function fitHeight() {
+          var vv = window.visualViewport;
+          var h = window.innerHeight;
+          if (vv &amp;&amp; vv.scale &lt;= 1.01 &amp;&amp; vv.height &gt; 0) {
+            h = Math.min(h, vv.height);
+          }
+          if (h &gt; 0) {
+            document.documentElement.style.setProperty(&quot;--app-h&quot;, h + &quot;px&quot;);
+          }
+          fitText();
+        }
+        fitHeight();
+        if (document.fonts &amp;&amp; document.fonts.ready) {
+          document.fonts.ready.then(fitText);
+        }
+        window.addEventListener(&quot;resize&quot;, fitHeight);
+        window.addEventListener(&quot;orientationchange&quot;, fitHeight);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener(&quot;resize&quot;, fitHeight);
+        }
+      })();
+    &lt;/script&gt;
+  &lt;button aria-label=&quot;운에게 묻다&quot; onclick=&quot;parent.postMessage({unmyeongWho:&#x27;un&#x27;},&#x27;*&#x27;)&quot; style=&quot;position:fixed;left:0;top:18%;width:50%;height:62%;background:none;border:0;z-index:50;cursor:pointer&quot;&gt;&lt;/button&gt;&lt;button aria-label=&quot;명에게 묻다&quot; onclick=&quot;parent.postMessage({unmyeongWho:&#x27;myeong&#x27;},&#x27;*&#x27;)&quot; style=&quot;position:fixed;right:0;top:18%;width:50%;height:62%;background:none;border:0;z-index:50;cursor:pointer&quot;&gt;&lt;/button&gt;&lt;/body&gt;
+&lt;/html&gt;
+"></iframe><script>window.addEventListener("message",function(e){if(!e.data||!e.data.unmyeongWho)return;var f=document.getElementById("mainGate");if(f)f.style.display='none';var b=document.getElementById(e.data.unmyeongWho==="un"?"bUn":"bMy");if(b)b.click();});</script>
+<script src="app.js" defer></script>
+</body></html>
