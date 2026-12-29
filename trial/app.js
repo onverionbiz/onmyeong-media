@@ -1,9 +1,9 @@
-/* 운·명 공개 화면 — API 클라이언트 골격 (C안 Phase 2, 2026-12-29)
+/* 운·명 공개 화면 — API 클라이언트 + 무료 미리보기 화면 (C안, 2026-12-29)
  *
  * - 엔진·원고·말맛 DB 없음. 화면 조립과 API 호출만 한다.
- * - 공개 화면은 처음부터 v2(최신) 결과만 받는다 → 호출 대상은 POST /api/report/full (Phase 5에서 핸들러 연결).
+ * - 공개 화면은 처음부터 v2(최신) 결과만 받는다 → 호출 대상은 POST /api/preview (v2 무료 미리보기 mode 'free').
  *   구세대 무료 체험·도구 API 는 부르지 않는다(구세대는 저장만, 2026-12-29 대표 지시).
- * - 지금 서버는 /api/report/full 에 유효한 입력이면 503 NOT_OPEN 을 돌려준다 → 최소 오류 처리만.
+ * - 응답(m0~m4·paywall·locked)을 어둡고 금빛 테마의 결과 화면으로 그린다. 유료 리포트(/api/report/full)는 아직 닫힘.
  * - API 주소: 기본 같은 오리진 `/api/*` (onverion.com 연결 뒤 Pages+Worker 같은 오리진).
  *   `?api=same` → 같은 오리진 강제 · `?api=https://...` 또는 window.UM_API_BASE → 그 주소(스테이징 미리보기·검증용).
  * - Turnstile sitekey: 지금은 스테이징 전용 Cloudflare 공개 테스트 키(1x00000000000000000000AA).
@@ -15,7 +15,48 @@
   var STAGING_API = 'https://onverion-api-staging.onverion-biz.workers.dev';
   var TS_SITEKEY = '1x00000000000000000000AA'; // 스테이징 테스트 sitekey (R3에서 prod 키로 교체)
   var TS_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-  var REPORT_MODE = 'full'; // v2 유료 리포트 엔드포인트 자리 (Phase 5 연결)
+  var PREVIEW_PATH = '/api/preview'; // v2 무료 미리보기 (mode 'free' · m0~m4 + paywall + locked)
+  var REPORT_MODE = 'full'; // v2 유료 리포트 자리 (아직 서버 게이트 닫힘)
+  var PV_CSS = '' +
+    '#ask.pv-mode{background:linear-gradient(180deg,#0d0c1000 0,#0d0c10d9 46px,#0d0c10f5 100%);text-shadow:none}' +
+    '.pv{padding-top:6px;color:var(--ink)}' +
+    '.pv-k{font-size:12px;letter-spacing:.24em;color:var(--brass);margin-bottom:4px}' +
+    '.pv h1{font-size:22px;line-height:1.35;margin:0 0 6px;font-weight:700}' +
+    '.pv h2{font-size:17px;line-height:1.4;margin:26px 0 8px;color:var(--brass);font-weight:700}' +
+    '.pv p{margin:0 0 8px;line-height:1.75}' +
+    '.pv-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}' +
+    '.pv-pillars div{border:1px solid var(--line);background:#0d0c1099;padding:10px 4px;text-align:center}' +
+    '.pv-pillars small{display:block;font-size:12px;color:var(--soft)}' +
+    '.pv-pillars b{display:block;font-size:24px;font-weight:400;line-height:1.35;letter-spacing:.04em}' +
+    '.pv-facts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}' +
+    '.pv-facts span{border:1px solid var(--line);padding:2px 8px;font-size:13px;color:var(--soft)}' +
+    '.pv-facts b{color:var(--ink);font-weight:400}' +
+    '.pv-oh{display:grid;gap:5px;margin:12px 0 4px}' +
+    '.pv-oh-row{display:grid;grid-template-columns:18px 1fr 18px;gap:8px;align-items:center;font-size:13px}' +
+    '.pv-oh-bar{height:7px;background:#2b2830;position:relative;overflow:hidden}' +
+    '.pv-oh-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--brass);opacity:.85}' +
+    '.pv-oh-row b{font-weight:400;text-align:right;color:var(--soft)}' +
+    '.pv-hook{font-weight:700;font-size:18px;line-height:1.55;margin-bottom:8px}' +
+    '.pv-body{color:#ddd6cd}' +
+    '.pv-kick{margin-top:10px;padding-left:10px;border-left:2px solid var(--brass);color:#f1ece6;font-size:15px;line-height:1.7}' +
+    '.pv-note{font-size:13px;line-height:1.65;color:var(--soft)}' +
+    '.pv-pay{margin-top:28px;padding:18px 16px 16px;border:1px solid var(--brass);background:#1d1310}' +
+    '.pv-pay h2{margin:0 0 8px;color:#e7c9a0}' +
+    '.pv-pay ul{margin:4px 0 10px;padding-left:18px}' +
+    '.pv-pay li{margin-bottom:2px;line-height:1.65}' +
+    '.pv-locked{margin:6px 0 18px;padding:0;list-style:none}' +
+    '.pv-locked li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--soft)}' +
+    '.pv-locked li::before{content:"잠김 · ";color:var(--brass);font-size:12px;letter-spacing:.06em}' +
+    '.pv-again{width:100%;min-height:52px;margin-top:4px}';
+  var pvCssDone = false;
+  function ensurePvCss() {
+    if (pvCssDone) return;
+    pvCssDone = true;
+    var s = document.createElement('style');
+    s.id = 'pvCss';
+    s.textContent = PV_CSS;
+    document.head.appendChild(s);
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -66,6 +107,7 @@
       case 'NOT_OPEN': return '아직 결과를 열지 않았어요. 곧 열려요.';
       case 'NOT_IMPLEMENTED': return '아직 결과를 만들 준비 중이에요.';
       case 'NOT_CONFIGURED': return '지금은 볼 수 없어요. 잠시 뒤에 다시 시도해 주세요.';
+      case 'INTERNAL': return '잠시 문제가 있었어요. 다시 시도해 주세요.';
       case 'PAYLOAD_TOO_LARGE': return '요청이 너무 커요.';
       case 'NOT_FOUND': return '없는 주소예요.';
       case 'METHOD_NOT_ALLOWED': return '요청을 확인해 주세요.';
@@ -176,6 +218,7 @@
     $('scene').hidden = true;
     $('ask').hidden = true;
     $('ask').innerHTML = '';
+    $('ask').classList.remove('pv-mode');
     $('ask').style.maxHeight = '';
     $('ask').style.overflowY = '';
     $('open').hidden = true;
@@ -239,6 +282,7 @@
 
   function showForm() {
     var scene = $('scene'), ask = $('ask');
+    ask.classList.remove('pv-mode');
     scene.hidden = false; scene.className = 'asking';
     showVideo('stare', true);
     $('skip').hidden = true;
@@ -293,7 +337,8 @@
       if (b.dataset.sex) { st.sex = b.dataset.sex; syncPressed('#fSex', 'sex', st.sex); return; }
       if (b.dataset.love) { st.love = b.dataset.love; syncPressed('#fExtra', 'love', st.love); return; }
       if (b.dataset.job) { st.job = b.dataset.job; syncPressed('#fExtra', 'job', st.job); return; }
-      if (b.id === 'fGo') { submit(); }
+      if (b.id === 'fGo') { submit(); return; }
+      if (b.id === 'fAgain') { showForm(); return; }
     };
   }
 
@@ -356,7 +401,7 @@
     st.busy = true; go.disabled = true; go.textContent = '보는 중…';
     freshToken(8000).then(function (token) {
       got.payload.turnstileToken = token || '';
-      return apiCall('POST', '/api/report/full', got.payload);
+      return apiCall('POST', PREVIEW_PATH, got.payload);
     }).then(function (r) {
       st.busy = false;
       if ($('fGo')) { $('fGo').disabled = false; $('fGo').textContent = '사주 보기'; }
@@ -365,13 +410,93 @@
     });
   }
 
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // 무료 미리보기(mode 'free') 렌더링 — m0 사주 네 글자·오행·힘·용신 / m1 한 조각 / m2 고비 / m3 상극 / m4 몸 한 구간 / paywall / locked
   function showResult(data) {
-    // Phase 5에서 v2 리포트(장·문단) 화면을 여기에 연결한다. 지금은 응답이 와도 최소 표시만.
-    var box = $('out');
-    if (!box) return;
-    var title = (data && (data.title || (data.report && data.report.title))) || '결과가 도착했어요.';
-    box.hidden = false;
-    box.textContent = String(title);
+    var ask = $('ask');
+    if (!ask) return;
+    // 결과 화면으로 바꾸면 #ts 가 사라지므로 위젯도 정리한다 — '다시 보기'의 showForm() 이 새로 그린다.
+    if (ts.widget !== null && window.turnstile && window.turnstile.remove) { try { window.turnstile.remove(ts.widget); } catch (e) {} }
+    ts.widget = null; ts.token = ''; ts.err = false;
+    ensurePvCss();
+    var m0 = (data && data.m0) || {};
+    var saju = m0.사주 || {};
+    var oh = m0.오행 || {};
+    var m1 = (data && data.m1) || {};
+    var m2 = (data && data.m2) || {};
+    var m3 = (data && data.m3) || {};
+    var m4 = (data && data.m4) || null;
+    var pay = (data && data.paywall) || {};
+    var locked = (data && data.locked) || [];
+    var baseYear = (data && data.baseYear) || 2027;
+    var h = '<div class="pv" role="region" aria-label="무료 미리보기 결과">';
+    h += '<p class="pv-k">운·명 · 무료 미리보기</p>';
+    h += '<h1>사주 네 글자</h1>';
+    h += '<div class="pv-pillars">' +
+      '<div><small>년</small><b>' + esc(saju.연주) + '</b></div>' +
+      '<div><small>월</small><b>' + esc(saju.월주) + '</b></div>' +
+      '<div><small>일</small><b>' + esc(saju.일주) + '</b></div>' +
+      '<div><small>시</small><b>' + esc(saju.시주 || '미상') + '</b></div>' +
+      '</div>';
+    var facts = [];
+    if (m0.띠) facts.push('띠 <b>' + esc(m0.띠) + '</b>');
+    if (m0.계절) facts.push('계절 <b>' + esc(m0.계절) + '</b>');
+    if (m0.힘) facts.push('힘 <b>' + esc(m0.힘) + '</b>');
+    if (m0.용신) facts.push('쓸 기운 <b>' + esc(m0.용신) + (m0.용신오행 ? '(' + esc(m0.용신오행) + ')' : '') + '</b>');
+    if (m0.대운주) facts.push('지금 대운 <b>' + esc(m0.대운주) + '</b>');
+    if (m0.해주) facts.push(esc(baseYear) + '년 흐름 <b>' + esc(m0.해주) + '</b>');
+    if (facts.length) h += '<div class="pv-facts">' + facts.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>';
+    var names = ['목', '화', '토', '금', '수'];
+    var counts = names.map(function (n) { return typeof oh[n] === 'number' ? oh[n] : 0; });
+    var maxOh = Math.max.apply(null, counts.concat([1]));
+    h += '<h2>오행 다섯 기운</h2><div class="pv-oh" aria-label="오행 개수">' + names.map(function (n, i) {
+      var pct = Math.round((counts[i] / maxOh) * 100);
+      return '<div class="pv-oh-row"><span>' + n + '</span><span class="pv-oh-bar"><i style="width:' + pct + '%"></i></span><b>' + counts[i] + '</b></div>';
+    }).join('') + '</div>';
+
+    if (m1.hook || m1.text) {
+      h += '<h2>너의 한 조각</h2>';
+      if (m1.hook) h += '<p class="pv-hook">' + esc(m1.hook) + '</p>';
+      if (m1.bodyExcerpt) h += '<p class="pv-body">' + esc(m1.bodyExcerpt) + '</p>';
+      else if (!m1.hook && m1.text) h += '<p class="pv-body">' + esc(m1.text) + '</p>';
+      if (m1.kicker) h += '<p class="pv-kick">' + esc(m1.kicker) + '</p>';
+    }
+    if (m2.text) {
+      h += '<h2>고비 구간</h2><p>' + esc(m2.text) + '</p>';
+    }
+    if (m3.text) {
+      h += '<h2>바로 옆 자리 상극</h2><p>' + esc(m3.text) + '</p>';
+    }
+    if (m4 && (m4.text || m4.title)) {
+      h += '<h2>' + esc(m4.title || '먼저 지치기 쉬운 곳') + '</h2>';
+      if (m4.notice) h += '<p class="pv-note">' + esc(m4.notice) + '</p>';
+      if (m4.summary) h += '<p class="pv-hook">' + esc(m4.summary) + '</p>';
+      if (m4.zone && (m4.zone.signal || m4.zone.line)) {
+        if (m4.zone.signal) h += '<p class="pv-body">' + esc(m4.zone.signal) + '</p>';
+        if (m4.zone.routine) h += '<p class="pv-kick">루틴: ' + esc(m4.zone.routine) + '</p>';
+      } else if (m4.text) {
+        h += '<p class="pv-body">' + esc(m4.text).replace(/\n+/g, '</p><p class="pv-body">') + '</p>';
+      }
+      if (m4.lockedCount) h += '<p class="pv-note">나머지 ' + esc(m4.lockedCount) + '구간은 잠금 안에 있어.</p>';
+    }
+    if (pay.text) {
+      h += '<div class="pv-pay"><h2>여기부터는 잠금 안</h2><p>' + esc(pay.text) + '</p>';
+      if (pay.unlocks && pay.unlocks.length) h += '<ul>' + pay.unlocks.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>';
+      h += '<p class="pv-note">잠긴 부분은 정식 리포트에서 열려.</p></div>';
+    }
+    if (locked.length) {
+      h += '<h2>아직 잠긴 것</h2><ul class="pv-locked">' + locked.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }
+    h += '<button type="button" class="next pv-again" id="fAgain">다른 생일로 다시 보기</button>';
+    h += '</div>';
+    ask.classList.add('pv-mode');
+    ask.innerHTML = h;
+    ask.scrollTop = 0;
   }
 
   /* ---------- 도구 메뉴(구세대 도구 호출 없음 · 화면만) ---------- */
@@ -416,9 +541,11 @@
     window.UM = {
       apiBase: apiBase,
       health: function () { return apiCall('GET', '/api/health'); },
+      preview: function (payload) { return apiCall('POST', PREVIEW_PATH, payload); },
       report: function (payload) { return apiCall('POST', '/api/report/full', payload); },
       enter: enter,
       toGate: toGate,
+      showForm: showForm,
       state: st
     };
   }
